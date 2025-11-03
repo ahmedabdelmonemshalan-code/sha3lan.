@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHALAN TRANSLATOR</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    select, textarea, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    footer {
+      margin-top: 40px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>?? SHALAN TRANSLATOR</h1>
+  <p>Translate between Arabic, English, German, French, and Japanese</p>
+
+  <textarea id="inputText" rows="4" cols="50" placeholder="Enter text to translate..."></textarea><br>
+
+  <label for="fromLang">From:</label>
+  <select id="fromLang">
+    <option value="ar">Arabic</option>
+    <option value="en">English</option>
+    <option value="de">German</option>
+    <option value="fr">French</option>
+    <option value="ja">Japanese</option>
+  </select>
+
+  <label for="toLang">To:</label>
+  <select id="toLang">
+    <option value="en">English</option>
+    <option value="ar">Arabic</option>
+    <option value="de">German</option>
+    <option value="fr">French</option>
+    <option value="ja">Japanese</option>
+  </select><br>
+
+  <button onclick="translateText()">Translate</button>
+
+  <h2>Result:</h2>
+  <div id="outputText" style="font-size:18px; margin: 10px;"></div>
+
+  <footer>
+    Developed by Ahmed Shalan © 2025
+  </footer>
+
+  <script>
+    async function translateText() {
+      const text = document.getElementById('inputText').value;
+      const from = document.getElementById('fromLang').value;
+      const to = document.getElementById('toLang').value;
+
+      if (!text) {
+        alert('Please enter text to translate!');
+        return;
+      }
+
+      const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+      const data = await response.json();
+      document.getElementById('outputText').innerText = data.responseData.translatedText;
+    }
+  </script>
+</body>
+</html>
